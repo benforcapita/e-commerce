@@ -1,12 +1,330 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Jost font is now loaded via HTML link tag */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary-dark: #0d141c;
+  --color-brand-blue: #258df4;
+  --color-secondary-blue: #49739c;
+  --color-background-light: #f8fafc;
+  --color-background-slate: #e7edf4;
+  --color-border-light: #cedbe8;
+}
 
 :root {
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-family: "Jost", sans-serif;
+  font-optical-sizing: auto;
+}
+
+/* Typography Classes - Legacy aliases for backward compatibility */
+.text-primary {
+  @apply text-primary-dark;
+}
+
+.text-secondary {
+  @apply text-secondary-blue;
+}
+
+.bg-light-slate {
+  @apply bg-slate-50;
+}
+
+.bg-secondary-slate {
+  @apply bg-background-slate;
+}
+
+.border-light {
+  @apply border-border-light;
+}
+
+/* Button Classes */
+.btn-primary {
+  @apply flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-brand-blue text-slate-50 text-sm font-bold leading-normal hover:bg-blue-600 transition-colors;
+  letter-spacing: 0.015em;
+}
+
+.btn-primary-large {
+  @apply flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-brand-blue text-slate-50 text-base font-bold leading-normal hover:bg-blue-600 transition-colors;
+  letter-spacing: 0.015em;
+}
+
+.btn-secondary {
+  @apply flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-background-slate text-primary-dark text-sm font-bold leading-normal hover:bg-[#d1dae6] transition-colors;
+  letter-spacing: 0.015em;
+}
+
+.btn-ghost {
+  @apply flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-transparent text-primary-dark text-sm font-bold leading-normal hover:bg-background-slate transition-colors;
+  letter-spacing: 0.015em;
+}
+
+/* Card Classes */
+.card-base {
+  @apply rounded-lg border border-border-light bg-slate-50 p-4;
+}
+
+.card-hover {
+  @apply rounded-lg border border-border-light bg-slate-50 p-4 hover:shadow-md transition-shadow duration-200;
+}
+
+.card-feature {
+  @apply flex flex-1 gap-3 rounded-lg border border-border-light bg-slate-50 p-4 flex-col;
+}
+
+/* Layout Classes */
+.container-main {
+  @apply flex h-full grow flex-col;
+}
+
+.content-wrapper {
+  @apply px-40 flex flex-1 justify-center py-5;
+}
+
+.content-container {
+  @apply flex flex-col max-w-[960px] flex-1;
+}
+
+.section-padding {
+  @apply px-4 py-10;
+}
+
+/* Header Classes */
+.header-main {
+  @apply flex items-center justify-between whitespace-nowrap border-b border-solid border-b-background-slate px-10 py-3;
+}
+
+.nav-link {
+  @apply text-primary-dark text-sm font-medium leading-normal hover:text-brand-blue transition-colors;
+}
+
+.logo-text {
+  @apply text-primary-dark text-lg font-bold leading-tight;
+  letter-spacing: -0.015em;
+}
+
+/* Typography Heading Classes */
+.heading-hero {
+  @apply text-white text-4xl font-black leading-tight;
+  letter-spacing: -0.033em;
+}
+
+.heading-hero-responsive {
+  @apply text-white text-4xl font-black leading-tight;
+  letter-spacing: -0.033em;
+}
+
+@media (min-width: 480px) {
+  .heading-hero-responsive {
+    @apply text-5xl;
+  }
+}
+
+.heading-section {
+  @apply text-primary-dark text-xl font-bold leading-tight px-4 pb-3 pt-5;
+  letter-spacing: -0.015em;
+}
+
+.heading-large {
+  @apply text-primary-dark text-3xl font-bold leading-tight max-w-3xl;
+}
+
+.heading-large-responsive {
+  @apply text-primary-dark text-3xl font-bold leading-tight max-w-3xl;
+}
+
+@media (min-width: 480px) {
+  .heading-large-responsive {
+    @apply text-4xl font-black;
+    letter-spacing: -0.033em;
+  }
+}
+
+.subheading-hero {
+  @apply text-white text-sm font-normal leading-normal;
+}
+
+.subheading-hero-responsive {
+  @apply text-white text-sm font-normal leading-normal;
+}
+
+@media (min-width: 480px) {
+  .subheading-hero-responsive {
+    @apply text-base;
+  }
+}
+
+.text-description {
+  @apply text-primary-dark text-base font-normal leading-normal max-w-[720px];
+}
+
+.text-card-title {
+  @apply text-primary-dark text-base font-medium leading-normal;
+}
+
+.text-card-description {
+  @apply text-secondary-blue text-sm font-normal leading-normal;
+}
+
+.text-card-subtitle {
+  @apply text-primary-dark text-base font-bold leading-tight;
+}
+
+/* Image Classes */
+.image-aspect-square {
+  @apply w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg;
+}
+
+.image-profile-small {
+  @apply bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10;
+}
+
+/* Grid Classes */
+.grid-auto-fit {
+  @apply grid gap-3 p-4;
+  grid-template-columns: repeat(auto-fit, minmax(158px, 1fr));
+}
+
+.grid-auto-fit-no-padding {
+  @apply grid gap-3 p-0;
+  grid-template-columns: repeat(auto-fit, minmax(158px, 1fr));
+}
+
+.grid-artist-cards {
+  @apply flex items-stretch p-4 gap-3;
+}
+
+/* Hero Section Classes */
+.hero-background {
+  @apply flex min-h-[480px] flex-col gap-6 bg-cover bg-center bg-no-repeat items-center justify-center p-4;
+}
+
+.hero-background-responsive {
+  @apply flex min-h-[480px] flex-col gap-6 bg-cover bg-center bg-no-repeat items-center justify-center p-4;
+}
+
+@media (min-width: 480px) {
+  .hero-background-responsive {
+    @apply gap-8 rounded-lg;
+  }
+}
+
+.hero-content {
+  @apply flex flex-col gap-2 text-center;
+}
+
+/* Artist Card Classes */
+.artist-card {
+  @apply flex h-full flex-1 flex-col gap-4 rounded-lg min-w-60;
+}
+
+.artist-card-content {
+  @apply flex flex-col gap-1;
+}
+
+/* Rating Stars */
+.rating-stars {
+  @apply flex gap-0.5;
+}
+
+.star-filled {
+  @apply text-brand-blue;
+}
+
+/* Testimonial Classes */
+.testimonial-card {
+  @apply flex flex-col gap-3 bg-slate-50;
+}
+
+.testimonial-header {
+  @apply flex items-center gap-3;
+}
+
+.testimonial-meta {
+  @apply flex-1;
+}
+
+.testimonial-name {
+  @apply text-primary-dark text-base font-medium leading-normal;
+}
+
+.testimonial-date {
+  @apply text-secondary-blue text-sm font-normal leading-normal;
+}
+
+.testimonial-content {
+  @apply text-primary-dark text-base font-normal leading-normal;
+}
+
+/* Footer Classes */
+.footer-main {
+  @apply flex flex-col gap-6 px-5 py-10 text-center;
+}
+
+.footer-links {
+  @apply flex flex-wrap items-center justify-center gap-6;
+}
+
+@media (min-width: 480px) {
+  .footer-links {
+    @apply flex-row justify-around;
+  }
+}
+
+.footer-link {
+  @apply text-secondary-blue text-base font-normal leading-normal min-w-40 hover:text-brand-blue transition-colors;
+}
+
+.footer-social {
+  @apply flex flex-wrap justify-center gap-4;
+}
+
+.social-icon {
+  @apply text-secondary-blue hover:text-brand-blue transition-colors;
+}
+
+.footer-copyright {
+  @apply text-secondary-blue text-base font-normal leading-normal;
+}
+
+/* Responsive Container Classes */
+.container-query {
+  @apply w-full;
+}
+
+.container-responsive-padding {
+  @apply p-0;
+}
+
+@media (min-width: 480px) {
+  .container-responsive-padding {
+    @apply p-4;
+  }
+}
+
+/* Scrollbar Hide */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Background Gradient Overlay */
+.bg-gradient-overlay {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.4) 100%);
+}
+
+/* Layout Utilities */
+.layout-container {
+  @apply flex h-full grow flex-col;
+}
+
+.layout-content-container {
+  @apply flex flex-col max-w-[960px] flex-1;
 }

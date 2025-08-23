@@ -102,7 +102,7 @@ const AuctionCard: React.FC<AuctionCardProps> = ({ product, showBidding = false 
     <div className="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden">
       <Link to={`/products/${product.slug}`}>
         {/* Image Container */}
-        <div className="relative aspect-[4/3] overflow-hidden">
+        <div className="relative aspect-4/3 overflow-hidden">
           <img
             src={primaryImage}
             alt={product.name}
